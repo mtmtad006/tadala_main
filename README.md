@@ -1,39 +1,138 @@
 <div align="center">
-  <img src="./assets/UCT_Logo.png" width="25%" alt="UCT Logo">
+  <img src="./assets/UCT_Logo.png" width="22%" alt="UCT Logo">
   <br><br>
 
-  <strong style="font-size: 1.4em;">EEE3095/6S – Embedded Systems 2</strong>
+  <h1>tadala_main</h1>
+  <strong>Engineering coursework, lab work and projects</strong>
   <br>
-  <span style="font-size: 1.05em;">Department of Electrical Engineering, University of Cape Town</span>
+  <span>Tadala Mitumbili · Department of Electrical Engineering · University of Cape Town</span>
   <br><br>
 
-  <div>
-    <a href="https://ocw.ee.uct.ac.za/courses/EEE4120">
-      <img src="https://img.shields.io/badge/Course-Website-blue" alt="Course Website">
-    </a>
-    <a href="LICENSE">
-      <img src="https://img.shields.io/badge/License-GPL-green" alt="License">
-    </a>
-  </div>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-green" alt="License: GPL v3"></a>
+  <img src="https://img.shields.io/badge/MATLAB%20%2F%20Simulink-blue" alt="MATLAB / Simulink">
+  <img src="https://img.shields.io/badge/Python-Jupyter-yellow" alt="Python / Jupyter">
+  <img src="https://img.shields.io/badge/CAD-SolidWorks%20%2F%20PrusaSlicer-orange" alt="SolidWorks / PrusaSlicer">
 </div>
 
-## Highlights & Introduction
-This repository contains the code and documentation for the practicals for the  EEE3096S: Embedded Systems II course, a third-year module in Electrical Engineering at the University of Cape Town (UCT).
+---
 
-## Repository Structure
-The repository is organised as follows:
-- Each practical has its own dedicated folder (e.g., `Practical 1`, `Practical 2`, etc.)
-- Within each practical's folder, you will find:
-  - The practical manual.
-  - The practical skeleton's code.
+## About this repository
 
-## Practicals Overview
-Each practical is geared to run concurrently with what is taught in class
+This is my working repository for electrical engineering courses at UCT. Each top-level folder is one course or project and contains the code, simulations, data, figures and report files I produced for it.
 
-| **Practical** | **Description**                                                                                                                                                                                                                                  | **Module** |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| **1**         | Revisit GPIO setup, timing loops, and basic peripherals on the STM32F0 (from EEE2046F/S). **Part A** displays various LED patterns based on button presses. **Part B** implements a Mandelbrot‑set renderer and documents performance on the F0. | Module 1   |
-| **2**         | Introduction to ARM assembly on an embedded platform. Students write simple routines to appreciate the abstraction provided by higher‑level languages (C/Python).                                                                                | Module 2   |
-| **3**         | **Part A** sets up the STM32F4 and tests a simple blinking LED on/off routine. **Part B** builds on Practical 1 Part B by porting the Mandelbrot‑set renderer to the STM32F4.                                                                    | Module 3   |
-| **4**         | Build and test a simple DAC on the STM32 (using PWM or an external resistor ladder). Students learn digital‑to‑analog conversion fundamentals in hardware.                                                                                       | Module 4   |
-| **5**         | Configure and use the ADC on the STM32 to sample analog signals (e.g., a temperature sensor). Students capture, process, and display conversion results.                                                                                         | Module 4   |
+The folders are named after the **course codes**, so use the table below to find what you are looking for.
+
+## Contents at a glance
+
+| Folder | Course / project | Topic | Main tools |
+| --- | --- | --- | --- |
+| [`3099/`](./3099) | EEE3099S | MicroMouse maze-solving robot | Simulink, STM32, C |
+| [`EEE3091/`](./EEE3091) | EEE3091 | Power electronics projects (Parts B and C) | Simulink, Word/PDF reports |
+| [`EEE3092/`](./EEE3092) | EEE3092 | Communications: AM modulation and demodulation lab | Python (Jupyter), lab photos |
+| [`EEE3094/`](./EEE3094) | EEE3094S | Control systems: kiLicopter modelling and compensator design | MATLAB, Simulink, LTspice |
+| [`EEE4113F/`](./EEE4113F) | EEE4113F | Final-year design: condition-monitoring casing for the SHARC buoy | SolidWorks, PrusaSlicer |
+| [`HUB4049/`](./HUB4049) | HUB4049 | Deep learning for medical image classification | Python, PyTorch, Jupyter |
+| [`assets/`](./assets) | | Images used by this README | |
+
+---
+
+## Project details
+
+### 3099: MicroMouse robot (EEE3099S)
+Simulink-based development for the UCT MicroMouse, a small autonomous robot that navigates a maze using time-of-flight distance sensors, an IMU, encoders and motors, running on an STM32 board.
+
+- `tadala_micromouseTemplate/` is the course template: hardware block libraries (`Motors.slx`, `IMU.slx`, `Encoders.slx`, `TOFs.slx` and others), the deploy and rapid-development models, the STM32 project in `MicroMouseProgramming_Code/`, and the `AlignDemo*.bin` hardware test binaries. Its own `README.md` explains first-time hardware setup and how to program the mouse.
+- `tadala_micromouse/` holds the simulation environment, autograder models and maze scripts (`amaze_mm.m`).
+- `final_M1/` contains my Milestone 1 submission (`.bin` and demo video).
+- Root-level `StudentTemplate_*.slx` files are my own implementations. Files marked `_M1` and `_M2` are for Milestones 1 and 2, with `StudentTemplate_MTMTMAD006_M2_FINAL.slx` being the final Milestone 2 model.
+- The `.bin` files are compiled builds that can be flashed to the board.
+
+> The template comes from the UCT MicroMouse course material (see the template's own README for its original source). My work is the `StudentTemplate_*` models and submissions.
+
+**To run:** open the relevant `.slx` file in MATLAB/Simulink. Use `MicroMouse_Deploy.slx` and choose *Hardware > Build, Deploy and Start* to program the robot, or `MicroMouse_RapidDevelopment.slx` and choose *Simulation > Run* to test on your computer.
+
+### EEE3091: Power electronics
+Two assessed projects with Simulink simulations and written reports.
+
+- `Power electronics proj b/` covers harmonic analysis of voltage waveforms, with simulations (`Power_electronics_ProjB*.slx`) and the report (`.docx` and `.pdf`).
+- `Power electronics proj c/` covers a half-wave rectifier with an RL load: the theoretical derivation of current, RMS current, power and power factor, plus a MATLAB/Simulink simulation (`Pwer_electronics_partC.slx`), lab photos and the report.
+
+### EEE3092: Communications (AM lab)
+Lab 1 on amplitude modulation and demodulation of **DSB-SC** and **DSB-LC** signals.
+
+- `EEE3092F_Lab1_Prelab_modified.ipynb` is the pre-lab simulation notebook (time-domain and FFT plots, modulation variations, synchronous detection, and envelope demodulation).
+- `01_` to `05_*.png` are the figures generated by the notebook.
+- `EEE3092_AM_LAB.docx` is the lab report.
+- `Lab_pictures/` has photos taken during the lab session.
+
+### EEE3094: Control systems (kiLicopter)
+Modelling and control of the kiLicopter plant over two lab sessions.
+
+- `Lab_2/` covers open-loop model validation against measured data (`HelicopterTESTData_MTMTAD006.csv`), a proportional controller, gain sweeps and robustness checks. It includes MATLAB scripts (`open_loop.m`, `closed_sweep.m`, `step_response_validation.m` and others), Simulink models and LTspice/KiCad controller schematics.
+- `lab3/` covers a lead compensator: the Simulink model (`Lab3_compensator.slx`), simulation scripts, the LTspice schematic (`compensator_schematic.asc`) and tracking plots.
+- Scripts under `Lab_2/claude generated code/` were generated with AI assistance and then adapted.
+
+**To run:** open the `.m` scripts in MATLAB with Simulink installed. Some scripts contain absolute file paths to the original machine, so update those paths to match your local folder.
+
+### EEE4113F: SHARC buoy condition-monitoring casing
+Final-year design project (group work) on the physical enclosure that houses the sensing, communications and power subsystems of a condition-monitoring system, using the existing UCT SHARC buoy as a reference.
+
+- `solidworks/` has the SolidWorks parts and drawings (`.SLDPRT`, `.SLDDRW`), with exported STL files in `solidworks/STL/`.
+- `prusa_slicer/` and `Gcode/` have print projects and sliced files for a Prusa MINI+ (0.4 mm nozzle, 0.2 mm layers, PLA).
+- Drawings and renders: the enclosure and stand assembly PDFs, cross-sections, and the force and temperature simulation images.
+- `EEE4113F_final_report_draft.docx` and `Physical Casing.docx` are the report drafts, and `REFRENCE_LIST.docx` is the reference list.
+
+### HUB4049: Deep learning for medical image classification
+A small convolutional neural network (CNN) that classifies chest X-rays as **normal** or **pneumonia** using the PneumoniaMNIST dataset (28×28 images).
+
+- `HUB4049 project image clasification.ipynb` is the full pipeline: data loading, preprocessing and augmentation, CNN definition, training, and evaluation.
+- `simple_cnn_weights.pth` holds the trained model weights.
+- `pneumoniamnist.npz` is the dataset.
+- Figures include training curves, confusion matrix, ROC curve and example predictions. The report is provided as `.docx` and `.pdf`.
+
+**Test-set results (624 images):**
+
+| Accuracy | Sensitivity | Specificity | Precision | F1 | AUC |
+| --- | --- | --- | --- | --- | --- |
+| 86.5% | 99.7% | 64.5% | 82.4% | 0.903 | 0.959 |
+
+**To run:** `pip install torch medmnist numpy matplotlib scikit-learn jupyter`, then open the notebook.
+
+---
+
+## Getting started
+
+```bash
+git clone https://github.com/mtmtad006/tadala_main.git
+cd tadala_main
+```
+
+| If you want to open... | You will need |
+| --- | --- |
+| `.slx`, `.m` files | MATLAB with Simulink |
+| `.ipynb` notebooks | Python 3 with Jupyter |
+| `.SLDPRT`, `.SLDDRW` files | SolidWorks (STL files open in any 3D viewer) |
+| `.3mf`, `.bgcode` files | PrusaSlicer |
+| `.asc` schematics | LTspice |
+| `.kicad_sch` schematics | KiCad |
+
+> **Note:** the repository is large (several hundred MB) because it includes Simulink build output, CAD files and datasets. Cloning may take a while.
+
+## Notes
+
+- Report files are included as both editable `.docx` files and exported `.pdf` files where available.
+- Student-number tags in some filenames (for example `MTMTAD006`) identify my submissions.
+- Folders named `slprj/` and files ending in `.slxc` are auto-generated by Simulink and can be ignored.
+
+## Academic integrity
+
+This repository is shared as a portfolio and reference. If you are a current student on any of these courses, please use it only to learn from, and follow your course's rules on collaboration and plagiarism.
+
+## License
+
+Released under the [GNU General Public License v3.0](LICENSE). Third-party course templates keep their original licences and attributions.
+
+## Contact
+
+**Tadala Mitumbili**, University of Cape Town
+GitHub: [@mtmtad006](https://github.com/mtmtad006)
