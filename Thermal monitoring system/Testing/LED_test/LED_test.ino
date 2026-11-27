@@ -8,8 +8,8 @@ void loop() {
 Serial.println("Flash OK");
   neopixelWrite(8, 0, 20, 0);  // green on (values are 0-255)
   delay(500);
-  neopixelWrite(8, 20, 0, 0);   // off
+  neopixelWrite(8, 20, 0, 0);   // red on 
   delay(500);
-  neopixelWrite(8, 0, 0, 20);
+  neopixelWrite(8, 0, 0, 20);  // blue on 
   delay(500);
 }
